@@ -1,0 +1,39 @@
+# All experiment settings live here. Every number in the README can be
+# regenerated from this file plus the downloaded price data.
+
+data:
+  path: data/cz_day_ahead.csv
+  bidding_zone: CZ
+  start: "2019-01-01"
+  timezone: Europe/Prague
+
+split:                      # test period = everything after val_end
+  train_end: "2023-12-31"
+  val_end: "2024-12-31"
+
+battery:
+  capacity_mwh: 2.0         # usable energy
+  power_mw: 1.0             # max charge / discharge power (a "2-hour" battery)
+  eta_charge: 0.93          # one-way efficiencies; round trip = 0.93 * 0.93 = 86.5 %
+  eta_discharge: 0.93
+  degradation_eur_per_mwh: 5.0   # wear cost per MWh moved through the grid connection
+  soc_init_frac: 0.0
+
+env:
+  episode_days: 7
+  gamma: 0.998             # close to 1 on purpose, see docs/WALKTHROUGH.md
+  shaping: true
+
+dqn:
+  total_steps: 200000
+  hidden: [256, 256]
+  lr: 0.0001
+  batch_size: 128
+  buffer_size: 200000
+  warmup_steps: 2000
+  tau: 0.005
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay_frac: 0.4
+  eval_every: 20000
+  seeds: [0, 1, 2]

@@ -1,0 +1,6 @@
+# Store text files with LF line endings in the repository, whatever the
+# machine that commits them; git converts them for Windows checkouts.
+* text=auto
+
+# Never touch images.
+*.png binary

@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# Price data is downloaded locally (battery-rl download) and not committed,
+# to keep the repository small.
+data/*
+!data/.gitkeep
+runs/
+results/smoke/
+results/synth/
